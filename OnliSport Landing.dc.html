@@ -9,7 +9,10 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="onlisportz · Find the game. Build the team. Settle the score.">
 <meta property="og:description" content="Post and join matches, run your team, confirm results with both sides, and share the clips.">
-<link rel="icon" type="image/svg+xml" href="./assets/onlisportz-mark.svg">
+<link rel="icon" href="./assets/brand/favicon/favicon.ico" sizes="48x48">
+<link rel="icon" href="./assets/brand/favicon/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./assets/brand/favicon/apple-touch-icon.png">
+<link rel="manifest" href="./assets/brand/favicon/site.webmanifest">
 <script src="./support.js"></script>
 </head>
 <body>
@@ -32,10 +35,10 @@
     --text: #F4F7F5;
     --text-2: #C6CAD3;
     --muted: #8A8A9A;
-    --accent: #00E676;
+    --accent: #22E07A;
     --accent-ink: #04140B;
-    --accent-soft: rgba(0,230,118,0.12);
-    --accent-line: rgba(0,230,118,0.35);
+    --accent-soft: rgba(34,224,122,0.12);
+    --accent-line: rgba(34,224,122,0.35);
     --danger: #FF4D4D;
     --display: 'Archivo', 'Arial Narrow', system-ui, sans-serif;
     --body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -71,15 +74,13 @@
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 999px; font-family: var(--body); font-size: 15px; font-weight: 700; text-decoration: none; border: 1.5px solid transparent; cursor: pointer; transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease, border-color .18s ease; }
   .btn svg { width: 16px; height: 16px; }
   .btn-primary { background: var(--accent); color: var(--accent-ink); }
-  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(0,230,118,0.28); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(34,224,122,0.28); }
   .btn-ghost { border-color: var(--line-2); color: var(--text); background: transparent; }
   .btn-ghost:hover { border-color: var(--accent-line); background: var(--accent-soft); }
 
   /* ---------- Brand ---------- */
   .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
-  .brand img { width: 34px; height: 34px; }
-  .wordmark { font-family: var(--display); font-stretch: 100%; font-weight: 800; font-size: 21px; letter-spacing: -0.03em; color: #EEF3EF; line-height: 1; }
-  .wordmark span { color: var(--accent); }
+  .brand img { width: auto; height: 32px; }
 
   /* ---------- Nav ---------- */
   .nav { position: sticky; top: 0; z-index: 50; background: rgba(10,10,15,0.78); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
@@ -94,11 +95,9 @@
 
   /* ---------- Hero ---------- */
   .hero { position: relative; overflow: hidden; }
-  .hero::before { content: ""; position: absolute; inset: -20% -10% auto auto; width: 760px; height: 760px; background: radial-gradient(circle, rgba(0,230,118,0.14), transparent 62%); pointer-events: none; }
+  .hero::before { content: ""; position: absolute; inset: -20% -10% auto auto; width: 760px; height: 760px; background: radial-gradient(circle, rgba(34,224,122,0.14), transparent 62%); pointer-events: none; }
   .hero-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 48px; align-items: center; padding-top: 64px; padding-bottom: 88px; }
-  .chip { display: inline-flex; align-items: center; gap: 9px; padding: 7px 14px; border: 1px solid var(--accent-line); border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 13px; font-weight: 600; }
-  .chip i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
-  .hero h1 { font-size: clamp(2.3rem, 4.6vw, 4.4rem); font-stretch: 104%; margin-top: 24px; }
+  .hero h1 { font-size: clamp(2.3rem, 4.6vw, 4.4rem); font-stretch: 104%; }
   .hero h1 .line { display: block; }
   .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
   .sports { margin-top: 40px; padding-top: 22px; border-top: 1px solid var(--line); }
@@ -112,6 +111,72 @@
   .float-note .tick { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: flex; align-items: center; justify-content: center; }
   .float-note .tick svg { width: 15px; height: 15px; }
   .float-note small { display: block; color: var(--muted); font-weight: 500; font-size: 11.5px; }
+  /* ---------- Live demo: hero phone and teams screens respond to taps ---------- */
+  :where(.demo-phone, .browse, .team-panel) button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; text-align: inherit; -webkit-tap-highlight-color: transparent; }
+  :where(.demo-phone, .browse, .team-panel) button:active { transform: scale(0.97); }
+  .float-note { pointer-events: none; }
+  .demo-phone .app-body { overflow-y: auto; scrollbar-width: none; padding-bottom: 12px; }
+  .demo-phone .tabs { overflow-x: auto; scrollbar-width: none; }
+  .demo-phone .app-body::-webkit-scrollbar, .demo-phone .tabs::-webkit-scrollbar { display: none; }
+  .demo-screen { animation: demoFade .2s ease-out; }
+  .demo-phone .convo { width: 100%; border-bottom: 1px solid var(--line); }
+  .demo-phone a.pill { text-decoration: none; }
+  .demo-phone .bell, .demo-phone .avatar-sm { flex-shrink: 0; }
+  .sub-head { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; }
+  .sub-head button { width: 26px; height: 26px; border-radius: 50%; background: var(--raised); display: inline-flex; align-items: center; justify-content: center; }
+  .sub-head svg { width: 14px; height: 14px; }
+  .notif { display: flex; gap: 10px; align-items: flex-start; width: 100%; padding: 10px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); font-size: 11.5px; line-height: 1.4; }
+  .notif i { flex-shrink: 0; width: 8px; height: 8px; margin-top: 5px; border-radius: 50%; background: var(--accent); }
+  .notif small { display: block; color: var(--muted); font-size: 10px; margin-top: 2px; }
+  .empty { text-align: center; padding: 34px 18px; color: var(--muted); font-size: 11.5px; line-height: 1.5; }
+  .empty b { display: block; color: var(--text); font-size: 13.5px; margin-bottom: 4px; }
+  .empty .pill { margin-top: 12px; --u: 0.8px; }
+  .bubbles { display: flex; flex-direction: column; gap: 6px; }
+  .bub { max-width: 80%; align-self: flex-start; padding: 7px 10px; border-radius: 14px 14px 14px 4px; background: var(--raised); font-size: 11.5px; line-height: 1.4; }
+  .bub.me { align-self: flex-end; border-radius: 14px 14px 4px 14px; background: var(--accent); color: var(--accent-ink); font-weight: 500; }
+  .composer { display: flex; gap: 6px; padding: 8px 10px; border-top: 1px solid var(--line); }
+  .composer input { flex: 1; min-width: 0; height: 32px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); color: var(--text); font: inherit; font-size: 12px; padding: 0 12px; }
+  .composer button { width: 32px; height: 32px; flex-shrink: 0; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: inline-flex; align-items: center; justify-content: center; }
+  .composer svg { width: 15px; height: 15px; }
+  .fpost-acts button { display: inline-flex; align-items: center; gap: 4px; }
+  .fpost-acts .liked { color: #FF4D6D; }
+  .fpost-acts .liked svg { fill: currentColor; }
+  .sheet-wrap { position: absolute; inset: 0; z-index: 4; display: flex; align-items: flex-end; background: rgba(0,0,0,0.55); animation: demoFade .18s ease-out; }
+  .sheet { width: 100%; max-height: 84%; overflow-y: auto; scrollbar-width: none; background: var(--card); border-top: 1px solid var(--line-2); border-radius: 22px 22px 0 0; padding: 8px 14px 18px; animation: sheetUp .24s cubic-bezier(.2,.7,.2,1); }
+  .sheet::before { content: ""; display: block; width: 36px; height: 4px; border-radius: 2px; background: var(--line-2); margin: 0 auto 10px; }
+  .sheet h4 { margin: 0; font-size: 15px; font-weight: 800; }
+  .sheet > p { margin: 2px 0 4px; font-size: 11px; color: var(--muted); }
+  .lbl { display: block; font-size: 9.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 12px 0 6px; }
+  .opt { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; border-radius: 12px; background: var(--raised); border: 1px solid var(--line); font-size: 12px; font-weight: 600; }
+  .opt + .opt { margin-top: 6px; }
+  .opt img { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; }
+  .opt div { min-width: 0; flex: 1; }
+  .opt small { display: block; font-size: 10px; color: var(--muted); font-weight: 500; }
+  .opt.on { border-color: var(--accent-line); background: var(--accent-soft); }
+  .opt > svg { width: 16px; height: 16px; color: var(--accent); flex-shrink: 0; }
+  .opt .pill { --u: 0.7px; }
+  .sheet textarea { display: block; width: 100%; resize: none; height: 54px; border-radius: 12px; background: var(--bg-2); border: 1px solid var(--line); color: var(--text); font: inherit; font-size: 12px; padding: 8px 10px; }
+  .sheet .tabs { flex-wrap: wrap; }
+  .sheet-acts { display: flex; gap: 8px; margin-top: 16px; }
+  .sheet-acts .pill { --u: 0.82px; flex: 1; }
+  .tbtn { width: 100%; }
+  .tbtn.own { background: var(--raised); color: var(--text-2); }
+  .tgrid .empty { grid-column: 1 / -1; font-size: 13px; }
+  .fchips, .lchips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .fchips { margin: -2px 2px 12px; }
+  .lchips { padding: 16px 18px 0; }
+  .fchips button, .lchips button { padding: 5px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 600; color: var(--muted); background: var(--bg-2); border: 1px solid var(--line-2); }
+  .fchips button[aria-pressed="true"], .lchips button[aria-pressed="true"] { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
+  .pitch { padding-top: 32px; } /* keeps the formation badge clear of a two-striker front row */
+  .team-cols.one { grid-template-columns: minmax(0, 1fr); }
+  .team-cols.one .members { padding: 14px 18px 18px; }
+  .res { width: 30px; height: 30px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; flex-shrink: 0; background: var(--accent-soft); color: var(--accent); }
+  .res.l { background: rgba(255,77,77,0.12); color: var(--danger); }
+  .res.d { background: rgba(255,255,255,0.06); color: var(--text-2); }
+  .demo-toast { position: fixed; left: 50%; right: auto; top: auto; bottom: 22px; transform: translateX(-50%); z-index: 60; max-width: min(92vw, 320px); animation: toastIn .25s cubic-bezier(.2,.7,.2,1); }
+  @keyframes demoFade { from { opacity: 0; } }
+  @keyframes sheetUp { from { transform: translateY(100%); } }
+  @keyframes toastIn { from { opacity: 0; transform: translate(-50%, 10px); } }
   .caption { margin-top: 18px; font-size: 12px; color: var(--muted); text-align: center; max-width: 300px; }
 
   /* ---------- Phone ---------- */
@@ -122,9 +187,8 @@
   .status-icons { display: flex; gap: 5px; align-items: center; }
   .status-icons svg { width: 15px; height: 11px; }
   .app-head { display: flex; align-items: center; justify-content: space-between; padding: 8px 14px 9px; border-bottom: 1px solid var(--line); }
-  .app-head .brand img { width: 22px; height: 22px; }
+  .app-head .brand img { width: auto; height: 20px; }
   .app-head .brand { gap: 6px; }
-  .app-head .wordmark { font-size: 14px; }
   .app-icons { display: flex; align-items: center; gap: 10px; color: var(--muted); }
   .app-icons svg { width: 16px; height: 16px; }
   .bell { position: relative; }
@@ -133,16 +197,16 @@
   .app-body { flex: 1; overflow: hidden; padding: 10px 10px 0; display: flex; flex-direction: column; gap: 10px; }
   /* Tab pills mirror the app's TabPills: elevated chips, the active one raised */
   .tabs { display: flex; gap: 6px; }
-  .tabs span { padding: 6px 10px; border-radius: 9px; font-size: 10px; font-weight: 600; color: var(--muted); background: var(--bg-2); border: 1px solid var(--line); white-space: nowrap; }
-  .tabs span.on { background: var(--raised); color: var(--text); border-color: rgba(138,138,154,0.33); }
+  .tabs > * { padding: 6px 10px; border-radius: 9px; font-size: 10px; font-weight: 600; color: var(--muted); background: var(--bg-2); border: 1px solid var(--line); white-space: nowrap; }
+  .tabs > .on { background: var(--raised); color: var(--text); border-color: rgba(138,138,154,0.33); }
   /* Bottom bar mirrors the app's FeedTabBar: flat, active icon on a soft green pill */
   .tabbar { display: flex; justify-content: space-around; align-items: center; padding: 6px 4px 12px; background: var(--bg); border-top: 1px solid var(--line); }
-  .tabbar > div { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 8.5px; font-weight: 600; color: var(--muted); width: 48px; }
+  .tabbar > * { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 8.5px; font-weight: 600; color: var(--muted); width: 48px; }
   .tabbar .ic { position: relative; width: 36px; height: 26px; border-radius: 10px; display: flex; align-items: center; justify-content: center; }
   .tabbar .ic svg { width: 18px; height: 18px; }
   .tabbar .ic b { position: absolute; top: -4px; right: 2px; min-width: 13px; height: 13px; padding: 0 3px; border-radius: 7px; background: #FF4444; color: #fff; font-size: 7.5px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
   .tabbar .on { color: var(--accent); }
-  .tabbar .on .ic { background: rgba(0,230,118,0.12); }
+  .tabbar .on .ic { background: rgba(34,224,122,0.12); }
   .tabbar > .plus { width: 40px; height: 34px; border-radius: 12px; background: var(--accent); color: var(--accent-ink); justify-content: center; }
   .tabbar .plus svg { width: 18px; height: 18px; }
 
@@ -212,7 +276,7 @@
   .verdict p { margin: 6px 0 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
 
   /* ---------- Cricket ---------- */
-  .section.cricket { background: radial-gradient(ellipse 70% 60% at 85% 0%, rgba(0,230,118,0.09), transparent 70%), var(--bg); }
+  .section.cricket { background: radial-gradient(ellipse 70% 60% at 85% 0%, rgba(34,224,122,0.09), transparent 70%), var(--bg); }
   .cricket-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; margin-top: 52px; align-items: stretch; }
   .stack > .panel:last-child { flex: 1; }
   .stack { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
@@ -228,7 +292,7 @@
   .fmt { background: var(--raised); border: 1px solid var(--line); border-radius: 14px; padding: 12px 13px; animation: rise .35s ease both; }
   .fmt b { display: block; font-size: 15.5px; font-weight: 800; line-height: 1.25; }
   .fmt > span { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
-  .fmt.hot { border-color: var(--accent-line); background: linear-gradient(160deg, rgba(0,230,118,0.16), var(--raised) 70%); }
+  .fmt.hot { border-color: var(--accent-line); background: linear-gradient(160deg, rgba(34,224,122,0.16), var(--raised) 70%); }
   .fmt.hot b { color: var(--accent); }
   .fmt-note { display: flex; gap: 10px; align-items: flex-start; margin: 16px 0 0; padding: 12px 14px; border-radius: 14px; background: var(--bg); border: 1px solid var(--line); font-size: 13.5px; color: var(--text-2); line-height: 1.5; }
   .fmt-note svg { flex-shrink: 0; width: 17px; height: 17px; color: var(--accent); margin-top: 1px; }
@@ -254,16 +318,16 @@
   /* ---------- Teams visual (Browse Teams mirrors the app's Teams tab) ---------- */
   .team-visual { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
   .browse { background: var(--bg); border: 1px solid var(--line); border-radius: var(--r-xl); padding: 16px; }
-  .browse .tabs span { font-size: 12.5px; padding: 8px 12px; border-radius: 12px; display: inline-flex; align-items: center; gap: 6px; }
+  .browse .tabs > * { font-size: 12.5px; padding: 8px 12px; border-radius: 12px; display: inline-flex; align-items: center; gap: 6px; }
   .browse .tabs svg { width: 14px; height: 14px; }
   .browse-head { display: flex; justify-content: space-between; align-items: center; margin: 14px 2px 12px; }
   .browse-head strong { font-size: 16px; font-weight: 800; }
-  .browse-head span { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 12px; background: var(--raised); border: 1px solid var(--line); font-size: 12px; font-weight: 600; color: var(--text-2); }
+  .browse-head button { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 12px; background: var(--raised); border: 1px solid var(--line); font-size: 12px; font-weight: 600; color: var(--text-2); }
   .browse-head svg { width: 14px; height: 14px; }
   .tgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
   .tcard { background: var(--card); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; min-width: 0; }
   .tcover { position: relative; height: 96px; }
-  .tcover.c1 { background: radial-gradient(circle at 70% 20%, rgba(0,230,118,0.35), transparent 55%), repeating-linear-gradient(90deg, #12301f 0 18px, #0f2819 18px 36px); }
+  .tcover.c1 { background: radial-gradient(circle at 70% 20%, rgba(34,224,122,0.35), transparent 55%), repeating-linear-gradient(90deg, #12301f 0 18px, #0f2819 18px 36px); }
   .tcover.c2 { background: radial-gradient(circle at 30% 30%, rgba(255,197,107,0.35), transparent 55%), repeating-linear-gradient(135deg, #2a1f10 0 14px, #231a0d 14px 28px); }
   .tcover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, var(--card)); }
   .tchip { position: absolute; z-index: 1; padding: 3px 9px; border-radius: 999px; background: rgba(10,10,15,0.7); border: 1px solid rgba(255,255,255,0.25); font-size: 9.5px; font-weight: 700; letter-spacing: 0.06em; }
@@ -278,7 +342,7 @@
   .tid svg, .tmeta svg { width: 12px; height: 12px; }
   .tmeta { display: flex; justify-content: space-between; margin: 10px 2px; }
   .tbtn { display: flex; align-items: center; justify-content: center; height: 34px; border-radius: 12px; background: var(--accent); color: var(--accent-ink); font-size: 12.5px; font-weight: 700; white-space: nowrap; }
-  .tbtn.req { background: rgba(0,230,118,0.1); color: var(--accent); border: 1.5px solid var(--accent-line); }
+  .tbtn.req { background: rgba(34,224,122,0.1); color: var(--accent); border: 1.5px solid var(--accent-line); }
   .team-panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-xl); overflow: hidden; box-shadow: 0 30px 70px rgba(0,0,0,0.4); }
   .team-top { display: flex; align-items: center; gap: 14px; padding: 20px 22px; border-bottom: 1px solid var(--line); }
   .team-top .crest { --u: 0.8px; }
@@ -286,8 +350,8 @@
   .team-top p { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
   .team-top .pill { --u: 0.9px; margin-left: auto; }
   .team-tabs { display: flex; gap: 22px; padding: 0 22px; border-bottom: 1px solid var(--line); font-size: 13px; font-weight: 600; color: var(--muted); }
-  .team-tabs span { padding: 12px 0; border-bottom: 2px solid transparent; }
-  .team-tabs span.on { color: var(--text); border-color: var(--accent); }
+  .team-tabs > * { padding: 12px 0; border-bottom: 2px solid transparent; }
+  .team-tabs > .on { color: var(--text); border-color: var(--accent); }
   .team-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .pitch { position: relative; margin: 18px; border-radius: 16px; background: repeating-linear-gradient(180deg, #0f3a26 0 36px, #0d3322 36px 72px); border: 2px solid rgba(255,255,255,0.18); aspect-ratio: 3 / 4; display: flex; flex-direction: column; justify-content: space-around; padding: 14px 6px; }
   .pitch::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 2px solid rgba(255,255,255,0.18); }
@@ -404,7 +468,7 @@
   .store svg { width: 26px; height: 26px; flex-shrink: 0; }
   .store small { display: block; font-size: 11.5px; color: #9FB3A7; font-weight: 500; }
   .store strong { display: block; font-family: var(--display); font-size: 18px; font-weight: 700; line-height: 1.2; }
-  .store .status-tag { margin-left: auto; font-size: 10.5px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); border: 1px solid rgba(0,230,118,0.45); border-radius: 6px; padding: 3px 7px; white-space: nowrap; }
+  .store .status-tag { margin-left: auto; font-size: 10.5px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); border: 1px solid rgba(34,224,122,0.45); border-radius: 6px; padding: 3px 7px; white-space: nowrap; }
   .avail .btn-dark { margin-top: 28px; background: var(--accent-ink); color: #fff; }
   .avail .btn-dark:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(4,20,11,0.3); }
 
@@ -422,14 +486,14 @@
 
   /* ---------- Motion ---------- */
   @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-  @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(0,230,118,0.55); } 70% { box-shadow: 0 0 0 7px rgba(0,230,118,0); } }
+  @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(34,224,122,0.55); } 70% { box-shadow: 0 0 0 7px rgba(34,224,122,0); } }
   .hero-copy > * { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; }
   .hero-copy > :nth-child(2) { animation-delay: .06s; }
   .hero-copy > :nth-child(3) { animation-delay: .12s; }
   .hero-copy > :nth-child(4) { animation-delay: .18s; }
   .hero-copy > :nth-child(5) { animation-delay: .24s; }
   .hero-visual { animation: rise .9s .15s cubic-bezier(.2,.7,.2,1) both; }
-  .chip i, .when i { animation: pulse 2s infinite; }
+  .when i { animation: pulse 2s infinite; }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -487,8 +551,7 @@
 <nav class="{{ navClass }}" aria-label="Main">
   <div class="wrap nav-inner">
     <a class="brand" href="#top" aria-label="onlisportz home" onClick="{{ closeMenu }}">
-      <img src="./assets/onlisportz-mark.svg" alt="" width="34" height="34">
-      <span class="wordmark" aria-hidden="true">onli<span>sportz</span></span>
+      <img src="./assets/brand/logo-horizontal-on-dark.svg" alt="" width="142" height="32">
     </a>
     <button class="nav-toggle" type="button" aria-controls="nav-menu" aria-expanded="{{ menuOpen }}" aria-label="{{ menuLabel }}" onClick="{{ toggleMenu }}">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="{{ menuIcon }}"></path></svg>
@@ -512,7 +575,6 @@
 <header id="top" class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <span class="chip"><i aria-hidden="true"></i>The sports app for players and teams</span>
       <h1 class="display">
         <span class="line">Find the game.</span>
         <span class="line">Build the team.</span>
@@ -536,10 +598,10 @@
     <figure class="hero-visual" style="margin: 0;">
       <svg class="node-line" viewBox="0 0 600 600" fill="none" aria-hidden="true">
         <line x1="70" y1="90" x2="530" y2="510" stroke="#EEF3EF" stroke-opacity="0.08" stroke-width="18" stroke-linecap="round"></line>
-        <circle cx="70" cy="90" r="34" fill="#00E676" fill-opacity="0.12"></circle>
-        <circle cx="530" cy="510" r="34" fill="#00E676" fill-opacity="0.12"></circle>
+        <circle cx="70" cy="90" r="34" fill="#22E07A" fill-opacity="0.12"></circle>
+        <circle cx="530" cy="510" r="34" fill="#22E07A" fill-opacity="0.12"></circle>
       </svg>
-      <div class="phone" role="img" aria-label="The onlisportz Matches tab: an open ranked 7v7 football match starting today at 18:30 with a Send Proposal button, and a completed 5v5 match that finished 3 to 1.">
+      <div class="phone demo-phone" role="region" aria-label="Interactive onlisportz app demo. Tap the tabs and buttons to try it.">
         <div class="screen">
           <div class="island"></div>
           <div class="status">
@@ -550,52 +612,154 @@
             </span>
           </div>
           <div class="app-head">
-            <span class="brand"><img src="./assets/onlisportz-mark.svg" alt="" width="22" height="22"><span class="wordmark">onli<span>sportz</span></span></span>
+            <span class="brand"><img src="./assets/brand/logo-horizontal-on-dark.svg" alt="onlisportz" width="89" height="20"></span>
             <span class="app-icons">
-              <span class="bell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.7 21a2 2 0 0 1-3.4 0"></path></svg><b>3</b></span>
+              <button type="button" class="bell" aria-label="Notifications" onClick="{{ openNotifs }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.7 21a2 2 0 0 1-3.4 0"></path></svg><sc-if value="{{ notifBadge }}"><b>3</b></sc-if></button>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
               <span class="avatar-sm">AK</span>
             </span>
           </div>
-          <div class="app-body">
-            <div class="tabs"><span class="on">Find Matches</span><span>Scheduled</span><span>Hosted</span><span>Challenged</span></div>
 
+          <!-- Matches tab -->
+          <sc-if value="{{ ph === 'matches' }}">
+          <div class="app-body demo-screen">
+            <div class="tabs"><sc-for list="{{ mTabs }}" as="t"><button type="button" class="{{ t.cls }}" aria-pressed="{{ t.on }}" onClick="{{ t.go }}">{{ t.label }}</button></sc-for></div>
+            <sc-for list="{{ mCards }}" as="m">
             <div class="sc">
-              <div class="sc-head"><span class="sc-tag">Ranked</span><span class="sc-tab"><strong>Open Match</strong><span>Football</span></span><span class="sc-format">7v7</span></div>
+              <div class="sc-head"><span class="sc-tag">{{ m.tag }}</span><span class="sc-tab"><strong>{{ m.status }}</strong><span>{{ m.sport }}</span></span><span class="sc-format">{{ m.format }}</span></div>
+              <div class="sc-body">
+                <div class="side"><span class="crest"><img src="{{ m.homeLogo }}" alt="" width="62" height="62"></span><em>{{ m.home }}</em></div>
+                <div class="sc-mid"><span class="vs">V/S</span><span class="center">{{ m.center }}</span><span class="when"><sc-if value="{{ m.live }}"><i></i></sc-if>{{ m.when }}</span></div>
+                <sc-if value="{{ m.awayLogo }}"><div class="side"><span class="crest"><img src="{{ m.awayLogo }}" alt="" width="62" height="62"></span><em class="dim">{{ m.away }}</em></div></sc-if>
+                <sc-if value="{{ !m.awayLogo }}"><div class="side"><span class="crest open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span><em class="dim">Open Slot</em></div></sc-if>
+              </div>
+              <sc-if value="{{ m.meta }}">
+              <div class="sc-foot">
+                <span class="meta"><sc-if value="{{ m.users }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"></circle><path d="M3.5 19a5.5 5.5 0 0 1 11 0M16 5.4a3.2 3.2 0 0 1 0 6.1M17.5 13.2a5.5 5.5 0 0 1 3 5.3"></path></svg></sc-if><sc-if value="{{ !m.users }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg></sc-if>{{ m.meta }}</span>
+                <sc-for list="{{ m.actions }}" as="a"><button type="button" class="{{ a.cls }}" onClick="{{ a.go }}">{{ a.label }}<sc-if value="{{ a.arrow }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"></path></svg></sc-if></button></sc-for>
+              </div>
+              </sc-if>
+            </div>
+            </sc-for>
+            <sc-if value="{{ mEmpty }}"><div class="empty"><b>{{ mEmpty.title }}</b>{{ mEmpty.sub }}</div></sc-if>
+          </div>
+          </sc-if>
+
+          <!-- Home feed -->
+          <sc-if value="{{ ph === 'home' }}">
+          <div class="app-body feed demo-screen">
+            <div class="stories">
+              <span class="story me"><i>AK<b>+</b></i>Your Story</span>
+              <span class="story"><i>SA</i>sara</span>
+              <span class="story"><i>UT</i>usman</span>
+              <span class="story"><i>HM</i>hina</span>
+              <span class="story"><i>ZH</i>zain</span>
+            </div>
+            <div class="sc flat">
+              <div class="sc-head"><span class="sc-tag"></span><span class="sc-tab"><strong>Football</strong><span>Completed</span></span><span class="sc-format"></span></div>
               <div class="sc-body">
                 <div class="side"><span class="crest"><img src="./assets/teams/riverside-fc.svg" alt="" width="62" height="62"></span><em>Riverside FC</em></div>
-                <div class="sc-mid"><span class="vs">V/S</span><span class="center">18:30</span><span class="when"><i></i>Today · in 3h</span></div>
-                <div class="side"><span class="crest open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span><em class="dim">Open Slot</em></div>
-              </div>
-              <div class="sc-foot">
-                <span class="meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>Central Park pitch</span>
-                <span class="pill">Send Proposal<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"></path></svg></span>
+                <div class="sc-mid"><span class="vs">V/S</span><span class="center">3 - 1</span><span class="when">20m ago</span></div>
+                <div class="side"><span class="crest"><img src="./assets/teams/northside.svg" alt="" width="62" height="62"></span><em class="dim">Northside</em></div>
               </div>
             </div>
+            <div class="fpost">
+              <div class="fpost-head"><span class="gav g2">SA</span><div><strong>Sara Ahmed</strong><span>@sara_ahmed · 18/11/2026</span></div></div>
+              <p class="fpost-text">Sunday league done. Three points and a clean sheet.</p>
+              <div class="fpost-media"><i></i><b>MATCHDAY</b><small>RIVERSIDE FC 3 - 1 NORTHSIDE</small></div>
+              <div class="fpost-acts"><button type="button" class="{{ likeCls }}" aria-pressed="{{ liked }}" aria-label="Like" onClick="{{ toggleLike }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"></path></svg>{{ likes }}</button><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2.1-5.4A8.5 8.5 0 1 1 21 11.5Z"></path></svg>6</span><span class="r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.6"></circle><circle cx="6" cy="12" r="2.6"></circle><circle cx="18" cy="19" r="2.6"></circle><path d="m8.3 10.8 7.4-4.4M8.3 13.2l7.4 4.4"></path></svg>2</span></div>
+            </div>
+          </div>
+          </sc-if>
 
-            <div class="sc">
-              <div class="sc-head"><span class="sc-tag">Friendly</span><span class="sc-tab"><strong>Completed</strong><span>Football</span></span><span class="sc-format">5v5</span></div>
-              <div class="sc-body">
-                <div class="side"><span class="crest"><img src="./assets/teams/northside.svg" alt="" width="62" height="62"></span><em>Northside</em></div>
-                <div class="sc-mid"><span class="vs">V/S</span><span class="center">3 - 1</span><span class="when">Sat, 14 Nov</span></div>
-                <div class="side"><span class="crest"><img src="./assets/teams/old-town-xi.svg" alt="" width="62" height="62"></span><em class="dim">Old Town XI</em></div>
-              </div>
+          <!-- Chat list and thread -->
+          <sc-if value="{{ ph === 'chat' }}">
+            <sc-if value="{{ !thread }}">
+            <div class="app-body demo-screen">
+              <div class="csearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>Search conversations</div>
+              <ul class="convos">
+                <sc-for list="{{ convos }}" as="c"><li><button type="button" class="{{ c.cls }}" onClick="{{ c.open }}"><span class="{{ c.avCls }}"><sc-if value="{{ c.logo }}"><img src="{{ c.logo }}" alt="" width="36" height="36"></sc-if><sc-if value="{{ !c.logo }}"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"></circle><path d="M4 20.5a8 8 0 0 1 16 0z"></path></svg></sc-if></span><div><strong>{{ c.name }}</strong><span>{{ c.kind }}<b>{{ c.last }}</b></span></div><span class="{{ c.whenCls }}">{{ c.time }}<sc-if value="{{ c.unread }}"><span class="unread">{{ c.unread }}</span></sc-if></span></button></li></sc-for>
+              </ul>
+            </div>
+            </sc-if>
+            <sc-if value="{{ thread }}">
+            <div class="app-body demo-screen">
+              <div class="sub-head"><button type="button" aria-label="Back to chats" onClick="{{ closeThread }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"></path></svg></button>{{ thread.name }}</div>
+              <div class="bubbles" aria-live="polite"><sc-for list="{{ thread.msgs }}" as="b"><span class="{{ b.cls }}">{{ b.text }}</span></sc-for></div>
+            </div>
+            <form class="composer" onSubmit="{{ sendMsg }}"><input name="msg" placeholder="Message" aria-label="Message"><button type="submit" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"></path></svg></button></form>
+            </sc-if>
+          </sc-if>
+
+          <!-- Teams -->
+          <sc-if value="{{ ph === 'teams' }}">
+          <div class="app-body demo-screen">
+            <div class="sub-head">My Teams</div>
+            <ul class="convos">
+              <li class="convo"><span class="av"><img src="./assets/teams/high-block.svg" alt="" width="36" height="36"></span><div><strong>High Block</strong><span>Football · 7 members · <b>Captain</b></span></div></li>
+              <li class="convo"><span class="av"><img src="./assets/teams/old-town-xi.svg" alt="" width="36" height="36"></span><div><strong>Old Town XI</strong><span>Cricket · Tape Ball · <b>{{ oldTownStatus }}</b></span></div></li>
+            </ul>
+            <a class="pill" href="#teams">Browse teams</a>
+          </div>
+          </sc-if>
+
+          <!-- Notifications -->
+          <sc-if value="{{ ph === 'notifs' }}">
+          <div class="app-body demo-screen">
+            <div class="sub-head"><button type="button" aria-label="Back to matches" onClick="{{ goMatches }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"></path></svg></button>Notifications</div>
+            <sc-for list="{{ notifs }}" as="n"><button type="button" class="notif" onClick="{{ n.go }}"><i></i><span>{{ n.text }}<small>{{ n.time }}</small></span></button></sc-for>
+          </div>
+          </sc-if>
+
+          <div class="tabbar">
+            <button type="button" class="{{ nav.home }}" onClick="{{ goHome }}"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5 12 3.5l8.5 7V20a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1z"></path></svg></span>Home</button>
+            <button type="button" class="{{ nav.chat }}" onClick="{{ goChat }}"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14a1.5 1.5 0 0 1 1.5 1.5v10A1.5 1.5 0 0 1 19 17H9l-4.5 3.5V5.5A1.5 1.5 0 0 1 5 4z"></path><path d="M8.5 9h7M8.5 12.5h4.5"></path></svg><sc-if value="{{ chatBadge }}"><b>{{ chatBadge }}</b></sc-if></span>Chat</button>
+            <button type="button" class="plus" aria-label="Create match" onClick="{{ openCreate }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></button>
+            <button type="button" class="{{ nav.matches }}" onClick="{{ goMatches }}"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v4a5 5 0 0 1-10 0z"></path><path d="M7 5.5H4.5V7a3 3 0 0 0 3 3M17 5.5h2.5V7a3 3 0 0 1-3 3M12 13v3.5M8.5 20.5h7M9.5 16.5h5v4h-5z"></path></svg></span>Matches</button>
+            <button type="button" class="{{ nav.teams }}" onClick="{{ goTeams }}"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3"></circle><path d="M6.5 19.5a5.5 5.5 0 0 1 11 0"></path><circle cx="5.2" cy="10.5" r="2"></circle><circle cx="18.8" cy="10.5" r="2"></circle><path d="M1.8 18a3.6 3.6 0 0 1 4-3.2M22.2 18a3.6 3.6 0 0 0-4-3.2"></path></svg></span>Teams</button>
+          </div>
+
+          <!-- Bottom sheets -->
+          <sc-if value="{{ sheet }}">
+          <div class="sheet-wrap" onClick="{{ closeSheet }}">
+            <div class="sheet" role="dialog" aria-modal="true" aria-label="{{ sheetLabel }}" onClick="{{ stop }}">
+              <sc-if value="{{ sheet === 'proposal' }}">
+                <h4>Send Challenge</h4>
+                <p>Riverside FC · Football 7v7 · Today 18:30</p>
+                <span class="lbl">Your Team</span>
+                <div class="opt on"><img src="./assets/teams/high-block.svg" alt="" width="28" height="28"><div>High Block<small>Captain · 7 members</small></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></div>
+                <span class="lbl">Message</span>
+                <textarea placeholder="Add a message (optional)" aria-label="Message to the host"></textarea>
+                <div class="sheet-acts"><button type="button" class="pill neutral" onClick="{{ closeSheet }}">Cancel</button><button type="button" class="pill solid" onClick="{{ sendProposal }}">Send Challenge</button></div>
+              </sc-if>
+              <sc-if value="{{ sheet === 'proposals' }}">
+                <h4>Proposals</h4>
+                <p>High Block · Football 7v7 · Sat, 28 Nov 10:00</p>
+                <span class="lbl">2 teams want this match</span>
+                <sc-for list="{{ proposals }}" as="p"><div class="opt"><img src="{{ p.logo }}" alt="" width="28" height="28"><div>{{ p.team }}<small>{{ p.msg }}</small></div><button type="button" class="pill solid" onClick="{{ p.accept }}">Accept</button></div></sc-for>
+                <div class="sheet-acts"><button type="button" class="pill neutral" onClick="{{ closeSheet }}">Close</button></div>
+              </sc-if>
+              <sc-if value="{{ sheet === 'create' }}">
+                <h4>Create Match</h4>
+                <p>Post it, then pick a challenger from the proposals.</p>
+                <span class="lbl">Sport</span>
+                <div class="tabs"><sc-for list="{{ createSports }}" as="o"><button type="button" class="{{ o.cls }}" aria-pressed="{{ o.on }}" onClick="{{ o.go }}">{{ o.label }}</button></sc-for></div>
+                <span class="lbl">Match type</span>
+                <div class="tabs"><sc-for list="{{ createTypes }}" as="o"><button type="button" class="{{ o.cls }}" aria-pressed="{{ o.on }}" onClick="{{ o.go }}">{{ o.label }}</button></sc-for></div>
+                <span class="lbl">When and where</span>
+                <div class="opt"><img src="./assets/teams/high-block.svg" alt="" width="28" height="28"><div>Tomorrow · 19:00<small>High Block · Central Park pitch</small></div></div>
+                <div class="sheet-acts"><button type="button" class="pill neutral" onClick="{{ closeSheet }}">Cancel</button><button type="button" class="pill solid" onClick="{{ createMatch }}">Create Match</button></div>
+              </sc-if>
             </div>
           </div>
-          <div class="tabbar">
-            <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5 12 3.5l8.5 7V20a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1z"></path></svg></span>Home</div>
-            <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14a1.5 1.5 0 0 1 1.5 1.5v10A1.5 1.5 0 0 1 19 17H9l-4.5 3.5V5.5A1.5 1.5 0 0 1 5 4z"></path><path d="M8.5 9h7M8.5 12.5h4.5"></path></svg><b>2</b></span>Chat</div>
-            <div class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></div>
-            <div class="on"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v4a5 5 0 0 1-10 0z"></path><path d="M7 5.5H4.5V7a3 3 0 0 0 3 3M17 5.5h2.5V7a3 3 0 0 1-3 3M12 13v3.5M8.5 20.5h7M9.5 16.5h5v4h-5z"></path></svg></span>Matches</div>
-            <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3"></circle><path d="M6.5 19.5a5.5 5.5 0 0 1 11 0"></path><circle cx="5.2" cy="10.5" r="2"></circle><circle cx="18.8" cy="10.5" r="2"></circle><path d="M1.8 18a3.6 3.6 0 0 1 4-3.2M22.2 18a3.6 3.6 0 0 0-4-3.2"></path></svg></span>Teams</div>
-          </div>
+          </sc-if>
         </div>
       </div>
       <div class="float-note" aria-hidden="true">
         <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span>
         <span>Result accepted<small>Both sides submitted 3 - 1</small></span>
       </div>
-      <figcaption class="caption">App screens on this page are recreated from the onlisportz interface. Team and player names are examples.</figcaption>
+      <figcaption class="caption">Try it: this phone works like the app. Tap the tabs, send a proposal or open a chat. Screens are recreated from the onlisportz interface; names are examples.</figcaption>
     </figure>
   </div>
 </header>
@@ -762,49 +926,50 @@
     </div>
 
     <div class="team-visual">
-    <div class="browse" role="img" aria-label="The onlisportz Browse Teams tab with two team cards: Riverside FC, a football team with 9 members and a Join Team button, and Old Town XI, a tape ball cricket team with 11 members where the join request is already sent.">
-      <div class="tabs"><span class="on"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm3.6 6.4-2 5.2-5.2 2 2-5.2z"></path></svg>Browse Teams</span><span>My Teams</span><span>Joined</span></div>
-      <div class="browse-head"><strong>Browse Teams</strong><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"></path><circle cx="16" cy="7" r="2"></circle><circle cx="10" cy="17" r="2"></circle></svg>Filter</span></div>
+    <div class="browse" role="region" aria-label="Interactive demo of the onlisportz Teams tab">
+      <div class="tabs"><sc-for list="{{ teamTabs }}" as="t"><button type="button" class="{{ t.cls }}" aria-pressed="{{ t.on }}" onClick="{{ t.go }}"><sc-if value="{{ t.on }}"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm3.6 6.4-2 5.2-5.2 2 2-5.2z"></path></svg></sc-if>{{ t.label }}</button></sc-for></div>
+      <div class="browse-head"><strong>{{ teamTabTitle }}</strong><sc-if value="{{ onBrowse }}"><button type="button" aria-expanded="{{ filterOpen }}" onClick="{{ toggleFilter }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"></path><circle cx="16" cy="7" r="2"></circle><circle cx="10" cy="17" r="2"></circle></svg>{{ filterLabel }}</button></sc-if></div>
+      <sc-if value="{{ filterOpen }}"><div class="fchips"><sc-for list="{{ sportChips }}" as="o"><button type="button" aria-pressed="{{ o.on }}" onClick="{{ o.go }}">{{ o.label }}</button></sc-for></div></sc-if>
       <div class="tgrid">
+        <sc-for list="{{ teamCards }}" as="t">
         <div class="tcard">
-          <div class="tcover c1"><span class="tchip tl">FOOTBALL</span></div>
+          <div class="{{ t.cover }}"><span class="tchip tl">{{ t.chip }}</span><sc-if value="{{ t.sub }}"><span class="tchip br">{{ t.sub }}</span></sc-if></div>
           <div class="tbody">
-            <div class="tid"><img src="./assets/teams/riverside-fc.svg" alt="" width="34" height="34"><div><strong>Riverside FC</strong><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>Riverside</span></div></div>
-            <div class="tmeta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3"></circle><path d="M6.5 19.5a5.5 5.5 0 0 1 11 0"></path><circle cx="5.2" cy="10.5" r="2"></circle><circle cx="18.8" cy="10.5" r="2"></circle><path d="M1.8 18a3.6 3.6 0 0 1 4-3.2M22.2 18a3.6 3.6 0 0 0-4-3.2"></path></svg>9</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="14" r="5"></circle><path d="M13.5 10.5 20 4M15 4h5v5"></path></svg>Men</span></div>
-            <span class="tbtn">Join Team</span>
+            <div class="tid"><img src="{{ t.logo }}" alt="" width="34" height="34"><div><strong>{{ t.name }}</strong><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>{{ t.place }}</span></div></div>
+            <div class="tmeta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3"></circle><path d="M6.5 19.5a5.5 5.5 0 0 1 11 0"></path><circle cx="5.2" cy="10.5" r="2"></circle><circle cx="18.8" cy="10.5" r="2"></circle><path d="M1.8 18a3.6 3.6 0 0 1 4-3.2M22.2 18a3.6 3.6 0 0 0-4-3.2"></path></svg>{{ t.size }}</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="14" r="5"></circle><path d="M13.5 10.5 20 4M15 4h5v5"></path></svg>{{ t.gender }}</span></div>
+            <sc-if value="{{ t.own }}"><span class="tbtn own">You're the captain</span></sc-if>
+            <sc-if value="{{ !t.own }}"><button type="button" class="{{ t.btnCls }}" onClick="{{ t.toggle }}">{{ t.btnLabel }}</button></sc-if>
           </div>
         </div>
-        <div class="tcard">
-          <div class="tcover c2"><span class="tchip tl">CRICKET</span><span class="tchip br">TAPE BALL</span></div>
-          <div class="tbody">
-            <div class="tid"><img src="./assets/teams/old-town-xi.svg" alt="" width="34" height="34"><div><strong>Old Town XI</strong><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>Old Town</span></div></div>
-            <div class="tmeta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3"></circle><path d="M6.5 19.5a5.5 5.5 0 0 1 11 0"></path><circle cx="5.2" cy="10.5" r="2"></circle><circle cx="18.8" cy="10.5" r="2"></circle><path d="M1.8 18a3.6 3.6 0 0 1 4-3.2M22.2 18a3.6 3.6 0 0 0-4-3.2"></path></svg>11</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="14" r="5"></circle><path d="M13.5 10.5 20 4M15 4h5v5"></path></svg>Mixed</span></div>
-            <span class="tbtn req">✓ Requested</span>
-          </div>
-        </div>
+        </sc-for>
+        <sc-if value="{{ onJoined }}"><div class="empty"><b>No Joined Teams</b>You haven't joined any teams yet. Browse open teams looking for players and join today!<br><button type="button" class="pill" onClick="{{ showBrowse }}">Browse Teams</button></div></sc-if>
       </div>
     </div>
-    <div class="team-panel" role="img" aria-label="An onlisportz team page for Riverside FC: a 7v7 lineup in a 2-3-1 formation, the member list with captain, co-captain and manager roles, and a pending join request with approve and decline buttons.">
+    <div class="team-panel" role="region" aria-label="Interactive demo of an onlisportz team page for Riverside FC">
       <div class="team-top">
         <span class="crest"><img src="./assets/teams/riverside-fc.svg" alt="" width="62" height="62"></span>
-        <div><h3>Riverside FC</h3><p>Football · 9 members</p></div>
-        <span class="pill solid">Set Lineup</span>
+        <div><h3>Riverside FC</h3><p>Football · {{ memberCount }} members</p></div>
+        <button type="button" class="pill solid" onClick="{{ lineupBtn }}">{{ lineupLabel }}</button>
       </div>
-      <div class="team-tabs"><span>Members</span><span class="on">Lineups</span><span>History</span></div>
-      <div class="team-cols">
-        <div class="pitch">
-          <span class="formation">7v7 · 2-3-1</span>
-          <div class="row"><span class="pl"><i>9</i>FWD</span></div>
-          <div class="row"><span class="pl"><i>7</i>MID</span><span class="pl"><i>8</i>MID</span><span class="pl"><i>10</i>MID</span></div>
-          <div class="row"><span class="pl"><i>4</i>DEF</span><span class="pl"><i>5</i>DEF</span></div>
-          <div class="row"><span class="pl gk"><i>1</i>GK</span></div>
+      <div class="team-tabs"><sc-for list="{{ panelTabs }}" as="t"><button type="button" class="{{ t.cls }}" aria-pressed="{{ t.on }}" onClick="{{ t.go }}">{{ t.label }}</button></sc-for></div>
+      <div class="{{ colsCls }}">
+        <sc-if value="{{ onLineups }}">
+        <div>
+          <sc-if value="{{ editLineup }}"><div class="lchips" role="group" aria-label="Formation"><sc-for list="{{ formationChips }}" as="o"><button type="button" aria-pressed="{{ o.on }}" onClick="{{ o.go }}">{{ o.label }}</button></sc-for></div></sc-if>
+          <div class="pitch">
+            <span class="formation">7v7 · {{ formation }}</span>
+            <sc-for list="{{ pitchRows }}" as="r"><div class="row"><sc-for list="{{ r }}" as="p"><span class="{{ p.cls }}"><i>{{ p.n }}</i>{{ p.pos }}</span></sc-for></div></sc-for>
+          </div>
         </div>
+        </sc-if>
         <ul class="members">
-          <li class="member"><span class="av">AK</span><div><strong>Ali Khan</strong><span>Forward</span></div><span class="role">Captain</span></li>
-          <li class="member"><span class="av">SA</span><div><strong>Sara Ahmed</strong><span>Midfielder</span></div><span class="role">Co-captain</span></li>
-          <li class="member"><span class="av">UT</span><div><strong>Usman Tariq</strong><span>Defender</span></div><span class="role n">Manager</span></li>
-          <li class="member"><span class="av">HM</span><div><strong>Hina Malik</strong><span>Goalkeeper</span></div><span class="role n">Member</span></li>
-          <li class="member request"><span class="av">ZH</span><div><strong>Zain Hassan</strong><span>Wants to join</span></div><span class="acts"><span class="pill neutral">Decline</span><span class="pill solid">Approve</span></span></li>
+          <sc-if value="{{ !onHistory }}">
+            <sc-for list="{{ members }}" as="mb"><li class="member"><span class="av">{{ mb.av }}</span><div><strong>{{ mb.name }}</strong><span>{{ mb.pos }}</span></div><span class="{{ mb.cls }}">{{ mb.role }}</span></li></sc-for>
+            <sc-if value="{{ requestPending }}"><li class="member request"><span class="av">ZH</span><div><strong>Zain Hassan</strong><span>Wants to join</span></div><span class="acts"><button type="button" class="pill neutral" onClick="{{ declineReq }}">Decline</button><button type="button" class="pill solid" onClick="{{ approveReq }}">Approve</button></span></li></sc-if>
+          </sc-if>
+          <sc-if value="{{ onHistory }}">
+            <sc-for list="{{ history }}" as="h"><li class="member"><span class="{{ h.cls }}">{{ h.res }}</span><div><strong>vs {{ h.opp }}</strong><span>{{ h.score }} · {{ h.date }}</span></div><span class="role n">{{ h.tag }}</span></li></sc-for>
+          </sc-if>
         </ul>
       </div>
     </div>
@@ -821,7 +986,7 @@
           <div class="island"></div>
           <div class="status"><span>9:41</span><span class="status-icons"><svg viewBox="0 0 26 12" fill="none"><rect x="0.75" y="0.75" width="21" height="10.5" rx="3" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.5"></rect><rect x="2.5" y="2.5" width="15" height="7" rx="1.5" fill="currentColor"></rect></svg></span></div>
           <div class="app-head">
-            <span class="brand"><img src="./assets/onlisportz-mark.svg" alt="" width="22" height="22"><span class="wordmark">onli<span>sportz</span></span></span>
+            <span class="brand"><img src="./assets/brand/logo-horizontal-on-dark.svg" alt="onlisportz" width="89" height="20"></span>
             <span class="app-icons"><span class="bell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.7 21a2 2 0 0 1-3.4 0"></path></svg><b>3</b></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><span class="avatar-sm">AK</span></span>
           </div>
           <div class="app-body feed">
@@ -957,8 +1122,7 @@
   <div class="wrap footer-grid">
     <div>
       <a class="brand" href="#top" aria-label="onlisportz home">
-        <img src="./assets/onlisportz-mark.svg" alt="" width="34" height="34">
-        <span class="wordmark" aria-hidden="true">onli<span>sportz</span></span>
+        <img src="./assets/brand/logo-horizontal-on-dark.svg" alt="" width="142" height="32">
       </a>
       <p>Find the game, build the team, settle the score. The sports app for players and teams.</p>
     </div>
@@ -994,6 +1158,7 @@
     </div>
   </div>
 </footer>
+<div aria-live="polite"><sc-if value="{{ toast }}"><div class="float-note demo-toast"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span><span>{{ toast.title }}<small>{{ toast.sub }}</small></span></div></sc-if></div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
 // Cricket formats from the live Sport row (GET /sports, 2026-11-18), with overs per team from the app's rules.
@@ -1010,36 +1175,287 @@ const CRICKET = {
   },
 };
 
+// ---------- Live demo data: names are examples; labels and rules follow the app ----------
+const LOGO = {
+  riverside: './assets/teams/riverside-fc.svg',
+  northside: './assets/teams/northside.svg',
+  oldtown: './assets/teams/old-town-xi.svg',
+  high: './assets/teams/high-block.svg',
+};
+const MATCH_TABS = [['find', 'Find Matches'], ['scheduled', 'Scheduled'], ['hosted', 'Hosted'], ['challenged', 'Challenged']];
+// Empty states as the app words them (TAB_EMPTY_STATE in matchHelpers.ts).
+const MATCH_EMPTY = {
+  find: { title: 'No open challenges yet', sub: 'Be the first to throw down! Create a match and wait for a challenger.' },
+  scheduled: { title: 'No scheduled matches', sub: 'Accept a challenge or wait for someone to accept yours.' },
+  hosted: { title: "You haven't created any matches", sub: "Tap 'Create' to host your first challenge!" },
+  challenged: { title: 'No challenged matches', sub: 'Challenges sent to your team, and proposals waiting for a host, appear here.' },
+};
+const card = (o) => ({ tag: 'Ranked', format: '', live: false, awayLogo: null, away: '', meta: '', users: false, actions: [], ...o });
+const act = (label, go, cls = 'pill', arrow = false) => ({ label, go, cls, arrow });
+
+// 7v7 shapes from the app's FootballLineup, front line first; the keeper row is added below.
+const FORMATIONS = {
+  '2-3-1': [[9], [7, 8, 10], [4, 5]],
+  '3-2-1': [[9], [7, 10], [3, 4, 5]],
+  '2-2-2': [[9, 11], [7, 8], [4, 5]],
+  '3-1-2': [[9, 11], [8], [3, 4, 5]],
+};
+const LINES = ['FWD', 'MID', 'DEF'];
+const MEMBERS = [
+  { av: 'AK', name: 'Ali Khan', pos: 'Forward', role: 'Captain', cls: 'role' },
+  { av: 'SA', name: 'Sara Ahmed', pos: 'Midfielder', role: 'Co-captain', cls: 'role' },
+  { av: 'UT', name: 'Usman Tariq', pos: 'Defender', role: 'Manager', cls: 'role n' },
+  { av: 'HM', name: 'Hina Malik', pos: 'Goalkeeper', role: 'Member', cls: 'role n' },
+];
+const HISTORY = [
+  { res: 'W', cls: 'res', opp: 'Northside', score: '3 - 1', date: 'Sat, 14 Nov', tag: 'Ranked' },
+  { res: 'L', cls: 'res l', opp: 'High Block', score: '1 - 2', date: 'Sun, 8 Nov', tag: 'Friendly' },
+  { res: 'D', cls: 'res d', opp: 'Eastgate', score: '2 - 2', date: 'Sat, 31 Oct', tag: 'Ranked' },
+];
+const BROWSE = [
+  { id: 'riverside', name: 'Riverside FC', place: 'Riverside', sport: 'Football', chip: 'FOOTBALL', sub: '', cover: 'tcover c1', logo: LOGO.riverside, size: 9, gender: 'Men' },
+  { id: 'oldtown', name: 'Old Town XI', place: 'Old Town', sport: 'Cricket', chip: 'CRICKET', sub: 'TAPE BALL', cover: 'tcover c2', logo: LOGO.oldtown, size: 11, gender: 'Mixed' },
+];
+const MINE = [{ name: 'High Block', place: 'Central Park', chip: 'FOOTBALL', sub: '', cover: 'tcover c1', logo: LOGO.high, size: 7, gender: 'Men', own: true }];
+const CHATS = [
+  { id: 'match', name: 'Riverside FC', kind: 'Match · ', logo: LOGO.riverside, time: '5m', msgs: [['them', 'Pitch is booked for 20:15'], ['me', 'Great, we will be there at 20:00']] },
+  { id: 'sara', name: 'Sara Ahmed', kind: '', logo: null, time: '1h', msgs: [['them', 'Good game on Saturday!'], ['me', 'Thanks, rematch soon?']] },
+  { id: 'fans', name: 'High Block Fans', kind: 'Fan chat · ', logo: LOGO.high, time: '1d', unread: 2, msgs: [['them', 'What a finish'], ['them', 'Same again this week?']] },
+  { id: 'team', name: 'High Block', kind: 'Team · ', logo: LOGO.high, time: '2d', msgs: [['them', 'Lineup is up for Saturday']] },
+];
+
 class Component extends DCLogic {
-  state = { menuOpen: false, ball: 'tape' };
+  state = {
+    menuOpen: false, ball: 'tape',
+    // hero phone
+    ph: 'matches', mTab: 'find', sheet: null, proposalSent: false, acceptedTeam: null, challenge: 'pending',
+    created: [], createSport: 'Football', createType: 'Ranked', notifsSeen: false, liked: false,
+    thread: null, fansRead: false, msgs: Object.fromEntries(CHATS.map((c) => [c.id, c.msgs])),
+    // teams section
+    teamTab: 'browse', filterOpen: false, sport: 'All', requested: { riverside: false, oldtown: true },
+    panelTab: 'lineups', formation: '2-3-1', editLineup: false, request: 'pending',
+    toast: null,
+  };
+  timers = new Set();
+
+  later(fn, ms) { const t = setTimeout(() => { this.timers.delete(t); fn(); }, ms); this.timers.add(t); return t; }
+  toast(title, sub = '') {
+    clearTimeout(this.toastT);
+    this.setState({ toast: { title, sub } });
+    this.toastT = this.later(() => this.setState({ toast: null }), 2800);
+  }
 
   showTape = () => this.setState({ ball: 'tape' });
   showHard = () => this.setState({ ball: 'hard' });
   toggleMenu = () => this.setState({ menuOpen: !this.state.menuOpen });
   closeMenu = () => { if (this.state.menuOpen) this.setState({ menuOpen: false }); };
-  onKey = (e) => { if (e.key === 'Escape') this.closeMenu(); };
+  onKey = (e) => {
+    if (e.key !== 'Escape') return;
+    if (this.state.sheet) this.closeSheet(); else this.closeMenu();
+  };
+
+  // ---- phone navigation ----
+  go = (ph, extra = {}) => this.setState({ ph, sheet: null, thread: null, ...extra });
+  goHome = () => this.go('home');
+  goChat = () => this.go('chat');
+  goTeams = () => this.go('teams');
+  goMatches = () => this.go('matches');
+  goTab = (mTab) => this.go('matches', { mTab });
+  openNotifs = () => this.go('notifs', { notifsSeen: true });
+  openCreate = () => this.setState({ sheet: 'create' });
+  closeSheet = () => this.setState({ sheet: null });
+  stop = (e) => e.stopPropagation();
+
+  // ---- matches ----
+  openProposal = () => this.setState({ sheet: 'proposal' });
+  sendProposal = () => {
+    this.setState({ proposalSent: true, sheet: null });
+    this.toast('Proposal sent', 'It waits under Challenged until Riverside FC answers');
+  };
+  withdraw = () => { this.setState({ proposalSent: false }); this.toast('Proposal withdrawn'); };
+  openProposals = () => this.setState({ sheet: 'proposals' });
+  acceptProposal = (team) => {
+    this.setState({ acceptedTeam: team, sheet: null, mTab: 'scheduled' });
+    this.toast('Proposal accepted', `High Block vs ${team} is scheduled`);
+  };
+  acceptChallenge = () => {
+    this.setState({ challenge: 'accepted', mTab: 'scheduled' });
+    this.toast('Challenge accepted', 'Old Town XI vs High Block is on');
+  };
+  declineChallenge = () => { this.setState({ challenge: 'declined' }); this.toast('Challenge declined'); };
+  openMatchChat = () => this.go('chat', { thread: 'match' });
+  createMatch = () => {
+    const { createSport: sport, createType: type } = this.state;
+    this.setState({ created: [{ sport, type }, ...this.state.created] });
+    this.go('matches', { mTab: 'hosted' });
+    this.toast('Match created', 'Waiting for a challenger');
+  };
+  toggleLike = () => this.setState({ liked: !this.state.liked });
+
+  // ---- chat ----
+  openThread = (id) => this.setState({ thread: id, fansRead: this.state.fansRead || id === 'fans' });
+  closeThread = () => this.setState({ thread: null });
+  sendMsg = (e) => {
+    e.preventDefault();
+    const input = e.currentTarget.elements.msg;
+    const text = input.value.trim();
+    if (!text) return;
+    input.value = '';
+    const id = this.state.thread;
+    const push = (from, t) => this.setState({ msgs: { ...this.state.msgs, [id]: [...this.state.msgs[id], [from, t]] } });
+    push('me', text);
+    this.later(() => push('them', 'Sounds good 👍'), 1200);
+  };
+
+  // ---- teams section ----
+  toggleJoin = (t) => {
+    const was = this.state.requested[t.id];
+    this.setState({ requested: { ...this.state.requested, [t.id]: !was } });
+    if (was) this.toast('Request cancelled', t.name);
+    else this.toast('Join request sent', `${t.name}'s captain will review it`);
+  };
+  toggleFilter = () => this.setState({ filterOpen: !this.state.filterOpen });
+  showBrowse = () => this.setState({ teamTab: 'browse' });
+  lineupBtn = () => {
+    if (!this.state.editLineup) return this.setState({ editLineup: true, panelTab: 'lineups' });
+    this.setState({ editLineup: false });
+    this.toast('Lineup saved', `7v7 · ${this.state.formation}`);
+  };
+  approveReq = () => { this.setState({ request: 'approved' }); this.toast('Zain Hassan joined', 'Riverside FC now has 10 members'); };
+  declineReq = () => { this.setState({ request: 'declined' }); this.toast('Request declined', 'Zain Hassan'); };
 
   componentDidMount() { document.addEventListener('keydown', this.onKey); }
-  componentWillUnmount() { document.removeEventListener('keydown', this.onKey); }
+  componentWillUnmount() {
+    document.removeEventListener('keydown', this.onKey);
+    this.timers.forEach(clearTimeout);
+  }
+
+  matchCards() {
+    const s = this.state;
+    const riverside = card({
+      tag: s.proposalSent ? 'Applied' : 'Ranked', status: 'Open Match', sport: 'Football', format: '7v7',
+      home: 'Riverside FC', homeLogo: LOGO.riverside, center: '18:30', when: 'Today · in 3h', live: true, meta: 'Central Park pitch',
+      actions: [s.proposalSent ? act('Withdraw', this.withdraw, 'pill neutral') : act('Send Proposal', this.openProposal, 'pill', true)],
+    });
+    const completed = card({ tag: 'Friendly', status: 'Completed', sport: 'Football', format: '5v5', home: 'Northside', homeLogo: LOGO.northside, away: 'Old Town XI', awayLogo: LOGO.oldtown, center: '3 - 1', when: 'Sat, 14 Nov' });
+    const chat = act('Match Chat', this.openMatchChat, 'pill', true);
+    const upcoming = card({ tag: 'Friendly', status: 'Upcoming Match', sport: 'Football', format: '5v5', home: 'High Block', homeLogo: LOGO.high, away: 'Riverside FC', awayLogo: LOGO.riverside, center: '20:15', when: 'Today · in 2h', live: true, meta: 'Sports hall', actions: [chat] });
+    const challenge = (accepted) => card({
+      tag: 'Friendly', status: accepted ? 'Upcoming Match' : 'Challenge', sport: 'Football', format: '5v5',
+      home: 'Old Town XI', homeLogo: LOGO.oldtown, away: 'High Block', awayLogo: LOGO.high, center: '17:00', when: 'Sun, 29 Nov', meta: 'Old Town ground',
+      actions: accepted ? [chat] : [act('Decline', this.declineChallenge, 'pill neutral'), act('Accept', this.acceptChallenge, 'pill solid')],
+    });
+    const hostedOpen = card({ status: 'Open Match', sport: 'Football', format: '7v7', home: 'High Block', homeLogo: LOGO.high, center: '10:00', when: 'Sat, 28 Nov', meta: '2 proposals', users: true, actions: [act('View Proposals', this.openProposals, 'pill', true)] });
+    const accepted = s.acceptedTeam && card({ tag: 'Ranked', status: 'Upcoming Match', sport: 'Football', format: '7v7', home: 'High Block', homeLogo: LOGO.high, away: s.acceptedTeam, awayLogo: s.acceptedTeam === 'Northside' ? LOGO.northside : LOGO.oldtown, center: '10:00', when: 'Sat, 28 Nov', meta: 'Central Park pitch', actions: [chat] });
+    const created = s.created.map((c) => card({
+      tag: c.type, status: 'Open Match', sport: c.sport === 'Cricket' ? 'Cricket · Tape Ball' : c.sport,
+      format: c.sport === 'Football' ? '7v7' : c.sport === 'Cricket' ? 'T10' : '', home: 'High Block', homeLogo: LOGO.high,
+      center: '19:00', when: 'Tomorrow', meta: 'No proposals yet', users: true,
+    }));
+    const lists = {
+      find: [riverside, completed],
+      scheduled: [upcoming, accepted, s.challenge === 'accepted' && challenge(true)],
+      hosted: [...created, !s.acceptedTeam && hostedOpen],
+      challenged: [s.challenge === 'pending' && challenge(false), s.proposalSent && riverside],
+    };
+    return lists[s.mTab].filter(Boolean);
+  }
 
   renderVals() {
-    const open = this.state.menuOpen;
+    const s = this.state;
+    const open = s.menuOpen;
+    const tabsOf = (items, cur, key) => items.map(([k, label]) => ({ label, on: k === cur, cls: k === cur ? 'on' : '', go: () => this.setState({ [key]: k }) }));
+    const mCards = this.matchCards();
+    const thread = s.thread && CHATS.find((c) => c.id === s.thread);
+    const memberList = s.request === 'approved' ? [...MEMBERS, { av: 'ZH', name: 'Zain Hassan', pos: 'New member', role: 'Member', cls: 'role n' }] : MEMBERS;
+    const teamCards = s.teamTab === 'browse' ? BROWSE.filter((t) => s.sport === 'All' || t.sport === s.sport) : s.teamTab === 'mine' ? MINE : [];
     return {
       menuOpen: open,
       navClass: open ? 'nav open' : 'nav',
       menuLabel: open ? 'Close menu' : 'Open menu',
       menuIcon: open ? 'M6 6l12 12M18 6 6 18' : 'M4 7h16M4 12h16M4 17h16',
       toggleMenu: this.toggleMenu,
-      isTape: this.state.ball === 'tape',
-      isHard: this.state.ball === 'hard',
+      isTape: s.ball === 'tape',
+      isHard: s.ball === 'hard',
       showTape: this.showTape,
       showHard: this.showHard,
-      formats: CRICKET[this.state.ball].formats,
-      ballNote: CRICKET[this.state.ball].note,
-      formatsLabel: this.state.ball === 'tape' ? 'Tape ball formats' : 'Hard ball formats',
+      formats: CRICKET[s.ball].formats,
+      ballNote: CRICKET[s.ball].note,
+      formatsLabel: s.ball === 'tape' ? 'Tape ball formats' : 'Hard ball formats',
       closeMenu: this.closeMenu,
       // Active sports from GET api.onlisportz.com/api/v1/sports (2026-11-18), named as the app names them.
       sports: ['Cricket', 'Football', 'Hockey', 'Kabaddi', 'Volleyball', 'Badminton', 'Table Tennis', 'Paddle'],
+
+      // ---- hero phone ----
+      ph: s.ph,
+      nav: Object.fromEntries(['home', 'chat', 'matches', 'teams'].map((k) => [k, s.ph === k ? 'on' : ''])),
+      goHome: this.goHome, goChat: this.goChat, goMatches: this.goMatches, goTeams: this.goTeams,
+      openNotifs: this.openNotifs, openCreate: this.openCreate,
+      notifBadge: !s.notifsSeen,
+      chatBadge: s.fansRead ? 0 : 2,
+      mTabs: tabsOf(MATCH_TABS, s.mTab, 'mTab'),
+      mCards,
+      mEmpty: mCards.length ? null : MATCH_EMPTY[s.mTab],
+      liked: s.liked, likeCls: s.liked ? 'liked' : '', likes: s.liked ? 25 : 24, toggleLike: this.toggleLike,
+      convos: CHATS.map((c) => {
+        const unread = c.id === 'fans' && !s.fansRead ? c.unread : 0;
+        const last = s.msgs[c.id][s.msgs[c.id].length - 1];
+        return {
+          name: c.name, kind: c.kind, logo: c.logo, time: c.time, unread,
+          last: (last[0] === 'me' ? 'You: ' : '') + last[1],
+          cls: unread ? 'convo unread-row' : 'convo', avCls: c.logo ? 'av' : 'av def', whenCls: unread ? 'when-col new' : 'when-col',
+          open: () => this.openThread(c.id),
+        };
+      }),
+      thread: thread ? { name: thread.name, msgs: s.msgs[thread.id].map(([from, text]) => ({ text, cls: from === 'me' ? 'bub me' : 'bub' })) } : null,
+      closeThread: this.closeThread, sendMsg: this.sendMsg,
+      oldTownStatus: s.requested.oldtown ? 'Request pending' : 'Not joined',
+      notifs: [
+        { text: 'Northside sent a proposal for your 7v7 match', time: '10m ago', go: () => this.goTab('hosted') },
+        { text: 'Old Town XI challenged High Block to a 5v5 friendly', time: '1h ago', go: () => this.goTab('challenged') },
+        { text: 'Result accepted: both sides submitted 3 - 1', time: '1d ago', go: () => this.goTab('find') },
+      ],
+      sheet: s.sheet,
+      sheetLabel: { proposal: 'Send Challenge', proposals: 'Proposals', create: 'Create Match' }[s.sheet] || '',
+      closeSheet: this.closeSheet, stop: this.stop, sendProposal: this.sendProposal, createMatch: this.createMatch,
+      proposals: [
+        { team: 'Northside', logo: LOGO.northside, msg: 'Ready when you are', accept: () => this.acceptProposal('Northside') },
+        { team: 'Old Town XI', logo: LOGO.oldtown, msg: 'Full squad of 9', accept: () => this.acceptProposal('Old Town XI') },
+      ],
+      createSports: tabsOf(['Football', 'Cricket', 'Volleyball', 'Badminton'].map((k) => [k, k]), s.createSport, 'createSport'),
+      createTypes: tabsOf([['Ranked', 'Ranked'], ['Friendly', 'Friendly']], s.createType, 'createType'),
+
+      // ---- teams section ----
+      // shortcut: the runtime rewrites ` camelName =` even inside {{ }}, so templates get booleans, not comparisons.
+      onBrowse: s.teamTab === 'browse', onJoined: s.teamTab === 'joined',
+      teamTabs: tabsOf([['browse', 'Browse Teams'], ['mine', 'My Teams'], ['joined', 'Joined']], s.teamTab, 'teamTab'),
+      teamTabTitle: { browse: 'Browse Teams', mine: 'My Teams', joined: 'Joined Teams' }[s.teamTab],
+      filterOpen: s.filterOpen, toggleFilter: this.toggleFilter,
+      filterLabel: s.sport === 'All' ? 'Filter' : `Filter · ${s.sport}`,
+      sportChips: tabsOf(['All', 'Football', 'Cricket'].map((k) => [k, k]), s.sport, 'sport'),
+      teamCards: teamCards.map((t) => ({
+        ...t,
+        btnCls: s.requested[t.id] ? 'tbtn req' : 'tbtn',
+        btnLabel: s.requested[t.id] ? '✓ Requested' : 'Join Team',
+        toggle: () => this.toggleJoin(t),
+      })),
+      showBrowse: this.showBrowse,
+      memberCount: memberList.length + 5, // the panel lists 4 of the 9 members
+      lineupBtn: this.lineupBtn,
+      lineupLabel: s.editLineup ? 'Save Lineup' : 'Set Lineup',
+      onLineups: s.panelTab === 'lineups', onHistory: s.panelTab === 'history',
+      panelTabs: tabsOf([['members', 'Members'], ['lineups', 'Lineups'], ['history', 'History']], s.panelTab, 'panelTab'),
+      colsCls: s.panelTab === 'lineups' ? 'team-cols' : 'team-cols one',
+      editLineup: s.editLineup,
+      formation: s.formation,
+      formationChips: tabsOf(Object.keys(FORMATIONS).map((k) => [k, k]), s.formation, 'formation'),
+      pitchRows: [...FORMATIONS[s.formation].map((nums, i) => nums.map((n) => ({ n, pos: LINES[i], cls: 'pl' }))), [{ n: 1, pos: 'GK', cls: 'pl gk' }]],
+      members: memberList,
+      requestPending: s.request === 'pending',
+      approveReq: this.approveReq, declineReq: this.declineReq,
+      history: HISTORY,
+
+      toast: s.toast,
     };
   }
 }
