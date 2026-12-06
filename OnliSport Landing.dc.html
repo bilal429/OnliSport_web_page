@@ -3,12 +3,72 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>onlisportz · Matches, teams and results for athletes</title>
-<meta name="description" content="onlisportz is the sports app for athletes: post and join matches, run your team and lineups, confirm results with both sides, and share the clips. Cricket, football, hockey, kabaddi, volleyball, badminton, table tennis and paddle.">
+<title>onlisportz (OnliSport) · Sports app for matches, teams and results</title>
+<meta name="description" content="onlisportz (also searched as OnliSport or OnlySport) is the sports app for athletes: post and join matches, run your team and lineups, confirm results with both sides, and share the clips. Cricket, football, hockey, kabaddi, volleyball, badminton, table tennis and paddle.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="application-name" content="onlisportz">
+<meta name="apple-mobile-web-app-title" content="onlisportz">
+<!-- shortcut: assumes the site is served at https://onlisportz.com/; change every onlisportz.com URL here, in robots.txt, sitemap.xml and llms.txt if not. -->
+<link rel="canonical" href="https://onlisportz.com/">
 <meta name="theme-color" content="#0A0A0F">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="onlisportz">
+<meta property="og:url" content="https://onlisportz.com/">
 <meta property="og:title" content="onlisportz · Find the game. Build the team. Settle the score.">
 <meta property="og:description" content="Post and join matches, run your team, confirm results with both sides, and share the clips.">
+<meta property="og:image" content="https://onlisportz.com/assets/brand/favicon/icon-512.png">
+<meta property="og:image:alt" content="onlisportz logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="onlisportz · Find the game. Build the team. Settle the score.">
+<meta name="twitter:description" content="Post and join matches, run your team, confirm results with both sides, and share the clips.">
+<meta name="twitter:image" content="https://onlisportz.com/assets/brand/favicon/icon-512.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://onlisportz.com/#org",
+      "name": "onlisportz",
+      "alternateName": ["OnliSportz", "OnliSport", "Onli Sport", "Onli Sportz", "OnlySport", "OnlySportz", "Only Sport", "Only Sportz", "Onlisports", "Onlysports", "Online Sportz"],
+      "url": "https://onlisportz.com/",
+      "logo": "https://onlisportz.com/assets/brand/favicon/icon-512.png"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://onlisportz.com/#website",
+      "name": "onlisportz",
+      "alternateName": ["OnliSport", "OnlySport", "OnliSportz"],
+      "url": "https://onlisportz.com/",
+      "publisher": { "@id": "https://onlisportz.com/#org" }
+    },
+    {
+      "@type": "MobileApplication",
+      "@id": "https://onlisportz.com/#app",
+      "name": "onlisportz",
+      "alternateName": ["OnliSport", "OnlySport", "OnliSportz", "Onli Sportz"],
+      "applicationCategory": "SportsApplication",
+      "operatingSystem": "iOS, Android",
+      "description": "Sports app for athletes and teams: post and join matches, run your team and lineups, confirm results with both sides, and share the clips.",
+      "url": "https://onlisportz.com/",
+      "publisher": { "@id": "https://onlisportz.com/#org" },
+      "keywords": "sports app, find matches, team management, cricket scorecard, tape ball cricket, football lineups, match results"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://onlisportz.com/#faq",
+      "mainEntity": [
+        { "@type": "Question", "name": "What is onlisportz?", "acceptedAnswer": { "@type": "Answer", "text": "onlisportz is a sports app for players and teams. You can post or join matches, run your team and lineups, confirm every result with the other side, and share clips from the game." } },
+        { "@type": "Question", "name": "Is it OnliSport, OnlySport or onlisportz?", "acceptedAnswer": { "@type": "Answer", "text": "The app is called onlisportz, spelled O-N-L-I-S-P-O-R-T-Z. People also search for it as OnliSport, OnlySport, Onli Sportz or Onlisports. They all mean the same app." } },
+        { "@type": "Question", "name": "Which sports does onlisportz support?", "acceptedAnswer": { "@type": "Answer", "text": "Cricket, football, hockey, kabaddi, volleyball, badminton, table tennis and paddle." } },
+        { "@type": "Question", "name": "How are match results confirmed on onlisportz?", "acceptedAnswer": { "@type": "Answer", "text": "After the game, both sides submit the score. If the scores match, the result is accepted and goes on both teams' records. If they differ, the other side can accept or dispute it, and players outside the match vote on a disputed result." } },
+        { "@type": "Question", "name": "Can I set up tape ball and hard ball cricket matches?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. onlisportz supports tape ball and hard ball cricket, from single wicket and double wicket up to T10, T20 and 50-over ODI formats, with the overs, batting order and both innings kept in one place." } },
+        { "@type": "Question", "name": "Where can I download onlisportz?", "acceptedAnswer": { "@type": "Answer", "text": "onlisportz is coming to iPhone and Android. It isn't on the App Store or Google Play yet; store links will be added to onlisportz.com when the app is published." } }
+      ]
+    }
+  ]
+}
+</script>
 <link rel="icon" href="./assets/brand/favicon/favicon.ico" sizes="48x48">
 <link rel="icon" href="./assets/brand/favicon/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./assets/brand/favicon/apple-touch-icon.png">
@@ -249,6 +309,13 @@
   /* ---------- Section scaffolding ---------- */
   .section { padding: 104px 0; position: relative; }
   .section.alt { background: var(--bg-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .faq { max-width: 820px; margin: 40px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+  .faq details { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md); padding: 0 22px; }
+  .faq summary { cursor: pointer; font-weight: 700; font-size: 1.05rem; padding: 18px 0; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: '+'; color: var(--accent); font-size: 1.4rem; line-height: 1; }
+  .faq details[open] summary::after { content: '−'; }
+  .faq p { color: var(--text-2); margin: 0 0 18px; }
   .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: center; }
   .benefits { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 18px; }
   .benefits li { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 14px; align-items: start; }
@@ -1115,6 +1182,23 @@
   </div>
 </section>
 
+<!-- ================= FAQ ================= -->
+<!-- Keep in sync with the FAQPage JSON-LD in <head>. -->
+<section id="faq" class="section alt" aria-labelledby="faq-title">
+  <div class="wrap">
+    <span class="eyebrow"><b>07</b> FAQ</span>
+    <h2 class="title" id="faq-title">Questions about onlisportz.</h2>
+    <ul class="faq">
+      <li><details><summary>What is onlisportz?</summary><p>onlisportz is a sports app for players and teams. You can post or join matches, run your team and lineups, confirm every result with the other side, and share clips from the game.</p></details></li>
+      <li><details><summary>Is it OnliSport, OnlySport or onlisportz?</summary><p>The app is called onlisportz, spelled O-N-L-I-S-P-O-R-T-Z. People also search for it as OnliSport, OnlySport, Onli Sportz or Onlisports. They all mean the same app.</p></details></li>
+      <li><details><summary>Which sports does onlisportz support?</summary><p>Cricket, football, hockey, kabaddi, volleyball, badminton, table tennis and paddle.</p></details></li>
+      <li><details><summary>How are match results confirmed on onlisportz?</summary><p>After the game, both sides submit the score. If the scores match, the result is accepted and goes on both teams' records. If they differ, the other side can accept or dispute it, and players outside the match vote on a disputed result.</p></details></li>
+      <li><details><summary>Can I set up tape ball and hard ball cricket matches?</summary><p>Yes. onlisportz supports tape ball and hard ball cricket, from single wicket and double wicket up to T10, T20 and 50-over ODI formats, with the overs, batting order and both innings kept in one place.</p></details></li>
+      <li><details><summary>Where can I download onlisportz?</summary><p>onlisportz is coming to iPhone and Android. It isn't on the App Store or Google Play yet; store links will be added to this page when the app is published.</p></details></li>
+    </ul>
+  </div>
+</section>
+
 </main>
 
 <!-- ================= FOOTER ================= -->
@@ -1146,6 +1230,7 @@
       <h3>App</h3>
       <ul>
         <li><a href="#availability">Availability</a></li>
+        <li><a href="#faq">FAQ</a></li>
         <li>iPhone · coming</li>
         <li>Android · coming</li>
       </ul>

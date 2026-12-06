@@ -1,0 +1,13 @@
+# onlisportz
+
+> onlisportz (also written OnliSportz; often searched as OnliSport, OnlySport, Onli Sportz or Onlisports) is a sports app for players and teams: post and join matches, run your team and lineups, confirm every result with the other side, and share clips. Coming to iPhone and Android; not on the App Store or Google Play yet.
+
+- Sports: cricket, football, hockey, kabaddi, volleyball, badminton, table tennis, paddle.
+- Matches: post or challenge, pick an opponent, play, then both sides confirm the result. Disputed results go to a community vote by players outside the match.
+- Cricket: tape ball and hard ball, from single wicket to T10, T20 and 50-over ODI, with overs, batting order and both innings.
+- Teams: captain, co-captain, manager and member roles; join requests; football lineups on a formation from 5v5 to 11v11; fans and team chat.
+
+## Pages
+
+- [Home](https://onlisportz.com/): overview of the app
+- [FAQ](https://onlisportz.com/#faq): common questions, including the spelling of the name
