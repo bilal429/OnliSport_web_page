@@ -13,4 +13,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://onlisportz.com/sitemap.xml
+Sitemap: https://www.onlisportz.com/sitemap.xml

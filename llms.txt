@@ -9,5 +9,5 @@
 
 ## Pages
 
-- [Home](https://onlisportz.com/): overview of the app
-- [FAQ](https://onlisportz.com/#faq): common questions, including the spelling of the name
+- [Home](https://www.onlisportz.com/): overview of the app
+- [FAQ](https://www.onlisportz.com/#faq): common questions, including the spelling of the name
